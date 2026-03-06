@@ -72,11 +72,11 @@ export interface Mentor {
 
 export const mentors: Mentor[] = [
   { id: "m1", name: "Dr. Priya Sharma", title: "Career Counselor", college: "IIT Delhi", specialization: "Engineering & JEE Guidance", rating: 4.9, reviews: 128, sessions: 340, languages: ["English", "Hindi"], fee: "Free", available: true, image: "/placeholder-user.jpg" },
-  { id: "m2", name: "Rahul Verma", title: "NEET Mentor", college: "AIIMS Delhi", specialization: "Medical Career Guidance", rating: 4.8, reviews: 95, sessions: 210, languages: ["English", "Hindi"], fee: "Rs 200/session", available: true, image: "/placeholder-user.jpg" },
-  { id: "m3", name: "Ananya Gupta", title: "CA & Commerce Expert", college: "SRCC Delhi", specialization: "Commerce & CA Preparation", rating: 4.7, reviews: 72, sessions: 150, languages: ["English"], fee: "Rs 150/session", available: false, image: "/placeholder-user.jpg" },
-  { id: "m4", name: "Vikram Singh", title: "Tech Career Coach", college: "IIT Bombay", specialization: "Software & AI Careers", rating: 4.9, reviews: 200, sessions: 500, languages: ["English", "Hindi"], fee: "Rs 300/session", available: true, image: "/placeholder-user.jpg" },
+  { id: "m2", name: "Rahul Verma", title: "NEET Mentor", college: "AIIMS Delhi", specialization: "Medical Career Guidance", rating: 4.8, reviews: 95, sessions: 210, languages: ["English", "Hindi"], fee: "₹200/session", available: true, image: "/placeholder-user.jpg" },
+  { id: "m3", name: "Ananya Gupta", title: "CA & Commerce Expert", college: "SRCC Delhi", specialization: "Commerce & CA Preparation", rating: 4.7, reviews: 72, sessions: 150, languages: ["English"], fee: "₹150/session", available: false, image: "/placeholder-user.jpg" },
+  { id: "m4", name: "Vikram Singh", title: "Tech Career Coach", college: "IIT Bombay", specialization: "Software & AI Careers", rating: 4.9, reviews: 200, sessions: 500, languages: ["English", "Hindi"], fee: "₹300/session", available: true, image: "/placeholder-user.jpg" },
   { id: "m5", name: "Dr. Meena Patel", title: "Wellness Counselor", college: "NIMHANS", specialization: "Student Mental Health & Stress", rating: 4.8, reviews: 180, sessions: 420, languages: ["English", "Hindi", "Gujarati"], fee: "Free", available: true, image: "/placeholder-user.jpg" },
-  { id: "m6", name: "Arjun Reddy", title: "UPSC Mentor", college: "JNU Delhi", specialization: "Civil Services Preparation", rating: 4.6, reviews: 60, sessions: 90, languages: ["English", "Hindi", "Telugu"], fee: "Rs 250/session", available: true, image: "/placeholder-user.jpg" },
+  { id: "m6", name: "Arjun Reddy", title: "UPSC Mentor", college: "JNU Delhi", specialization: "Civil Services Preparation", rating: 4.6, reviews: 60, sessions: 90, languages: ["English", "Hindi", "Telugu"], fee: "₹250/session", available: true, image: "/placeholder-user.jpg" },
 ]
 
 // ---- Exams ----
