@@ -13,6 +13,7 @@ const navItems = [
   { label: "Career Paths", href: "/career-paths" },
   { label: "Mentors", href: "/mentors" },
   { label: "Dashboard", href: "/dashboard" },
+  { label: "Login", href: "/login" },
 ]
 
 export function Navigation() {

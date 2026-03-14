@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
 import { Playfair_Display, Inter } from "next/font/google"
+import { AuthGuard } from "@/components/guidely/auth-guard"
 import { UserProvider } from "@/lib/user-context"
 
 import "./globals.css"
@@ -33,7 +34,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${playfair.variable} ${inter.variable} font-sans antialiased`}>
-        <UserProvider>{children}</UserProvider>
+        <UserProvider>
+          <AuthGuard>{children}</AuthGuard>
+        </UserProvider>
       </body>
     </html>
   )

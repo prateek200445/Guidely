@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 
 export type EducationLevel =
   | "class-8"
@@ -43,14 +43,31 @@ const defaultProfile: UserProfile = {
 
 interface UserContextValue {
   profile: UserProfile
+  isAuthenticated: boolean
+  authReady: boolean
   updateProfile: (updates: Partial<UserProfile>) => void
   completeOnboarding: () => void
+  login: () => void
+  logout: () => void
 }
 
 const UserContext = createContext<UserContextValue | undefined>(undefined)
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<UserProfile>(defaultProfile)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [authReady, setAuthReady] = useState(false)
+
+  useEffect(() => {
+    try {
+      const storedAuth = window.localStorage.getItem("guidely-authenticated")
+      setIsAuthenticated(storedAuth === "true")
+    } catch {
+      setIsAuthenticated(false)
+    } finally {
+      setAuthReady(true)
+    }
+  }, [])
 
   const updateProfile = (updates: Partial<UserProfile>) => {
     setProfile((prev) => ({ ...prev, ...updates }))
@@ -60,8 +77,28 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setProfile((prev) => ({ ...prev, onboarded: true }))
   }
 
+  const login = () => {
+    setIsAuthenticated(true)
+    try {
+      window.localStorage.setItem("guidely-authenticated", "true")
+    } catch {
+      // Ignore storage failures and keep in-memory auth.
+    }
+  }
+
+  const logout = () => {
+    setIsAuthenticated(false)
+    try {
+      window.localStorage.setItem("guidely-authenticated", "false")
+    } catch {
+      // Ignore storage failures and keep in-memory auth.
+    }
+  }
+
   return (
-    <UserContext.Provider value={{ profile, updateProfile, completeOnboarding }}>
+    <UserContext.Provider
+      value={{ profile, isAuthenticated, authReady, updateProfile, completeOnboarding, login, logout }}
+    >
       {children}
     </UserContext.Provider>
   )
